@@ -1,0 +1,45 @@
+# Codemagic: compila o BlckCam num Mac na nuvem, assina e envia ao TestFlight.
+# Pré-requisitos (uma vez só) estão em blckcam/README.md, seção "Publicar no iPhone".
+workflows:
+  blckcam-testflight:
+    name: BlckCam → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    working_directory: blckcam
+    integrations:
+      app_store_connect: BlckCam ASC
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.blckmk.blckcam
+      xcode: latest
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+        - pattern: claude/*
+      cancel_previous_builds: true
+    when:
+      changeset:
+        includes:
+          - blckcam/**
+          - codemagic.yaml
+    scripts:
+      - name: Gerar projeto Xcode
+        script: |
+          brew install xcodegen || true
+          xcodegen generate
+      - name: Aplicar perfis de assinatura
+        script: xcode-project use-profiles
+      - name: Número do build
+        script: agvtool new-version -all $BUILD_NUMBER
+      - name: Gerar IPA
+        script: xcode-project build-ipa --project BlckCam.xcodeproj --scheme BlckCam
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

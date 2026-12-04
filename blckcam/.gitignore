@@ -1,0 +1,9 @@
+# Gerados pelo XcodeGen / Xcode
+BlckCam.xcodeproj/
+BlckCam/Info.plist
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+build.log
+.DS_Store
