@@ -1,4 +1,4 @@
-# Engenharia reversa funcional do Polycam e a especificação do app próprio
+# BlckCam: engenharia reversa funcional do Polycam e especificação do app
 
 > Fonte: gravação de tela do iPhone feita pelo Michael em 04/12/2026 (33 s), com a home, o visualizador de uma planta e os tutoriais de planta e de passeio virtual.
 > O método é **funcional**: descreve o que o app faz e como, observando o uso. Não usa código, marca, textos nem imagens do Polycam. O app novo é escrito do zero.
@@ -59,7 +59,7 @@ Durante a captura aparecem instruções na tela ("Aponte a câmera para a borda 
 
 ---
 
-## 3. Especificação do app próprio (nome a definir)
+## 3. Especificação do BlckCam
 
 ### Princípios
 - Idioma: pt-BR.
